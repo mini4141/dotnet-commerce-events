@@ -1,7 +1,7 @@
 {
-  "Id": "<GUID>",
+  "Id": "7adfff64-f988-435d-a43f-079d57861eb1",
   "Adapter": "shopify",
-  "ExternalId": "1001",
+  "ExternalId": "1004",
   "Status": "Synced",
-  "CorrelationId": "it-q-0964d71c4a"
+  "CorrelationId": "it-q-bd08270c04"
 }

@@ -1,9 +1,9 @@
-# Headline: one order, one correlation id (proof-164925)
+# Headline: one order, one correlation id (proof-170757)
 ## 1. POST http://localhost:8081/orders -> command stored and event published
-{"id":"da4ab759-cab5-40c6-a636-3d9362083734","status":"New","correlationId":"proof-164925","total":102}
+{"id":"6e1ad8cb-a88e-4640-a92a-f138a74952cc","status":"New","correlationId":"proof-170757","total":102}
 ## 2. GET http://localhost:8081/orders (query) -> status after the Function ran
-[{"id":"da4ab759-cab5-40c6-a636-3d9362083734","eventId":1,"total":102.00,"status":"Synced","channel":"shopify","correlationId":"proof-164925","createdAt":"2026-12-08T09:49:25.6144567","items":["2 x TICKET-GA","1 x MUG"]}
+[{"id":"6e1ad8cb-a88e-4640-a92a-f138a74952cc","eventId":1,"total":102.00,"status":"Synced","channel":"shopify","correlationId":"proof-170757","createdAt":"2026-12-08T10:07:57.5291923","items":["2 x TICKET-GA","1 x MUG"]}
 
 ## 3. Storefront stub received the call with the same correlation id
-[{"adapter":"shopify","externalId":1009,"correlationId":"proof-164925","receivedAt":"2026-12-08T09:49:25.6601505Z","body":{"order":{"name":"#da4ab759","total_price":"102.00","line_items":[{"sku":"TICKET-GA","quantity":2}
+[{"adapter":"shopify","externalId":1009,"correlationId":"proof-170757","receivedAt":"2026-12-08T10:07:57.6226001Z","body":{"order":{"name":"#6e1ad8cb","total_price":"102.00","line_items":[{"sku":"TICKET-GA","quantity":2}
 

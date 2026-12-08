@@ -54,7 +54,7 @@ if [ "$1" = phase1 ]; then
   } > "$P/logs/build.txt"
   if gh run list --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null | grep -q .; then
     RUN="$(gh run list --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
-    gh run view "$RUN" --log 2>/dev/null | grep -E "build-test" | sed -E 's/^[^\t]*\t[^\t]*\t[0-9TZ:.-]+ //' | head -400 > "$P/logs/ci-build-log.txt" || true
+    gh run view "$RUN" --log 2>/dev/null | awk -F'	' '$2 ~ /Build, unit and API tests/ {sub(/^ï»¿/,"",$3); print $3}' | sed -E 's/\[[0-9;]*m//g' | head -300 > "$P/logs/ci-build-log.txt" || true
   fi
 fi
 dc logs --no-color --no-log-prefix functions 2>&1 | grep -E "Executed 'Functions.SyncOrder'|Function SyncOrder" | tail -8 > "$P/logs/function-executions.txt" 2>/dev/null || true
@@ -72,6 +72,12 @@ if [ "$1" = phase1 ]; then
  ,{"file":"04-sql-stored-procedure.png","textFile":"$(winpath "$ROOT")/$P/logs/sql-proc.txt","title":"T-SQL stored procedure dbo.usp_event_sales"}
  ,{"file":"05-storefront-adapters.png","textFile":"$(winpath "$ROOT")/$P/logs/adapters.txt","title":"Shopify-like and BigCommerce-like stub calls"}
 JSON
+  RUN="$(gh run list --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || true)"
+  if [ -n "$RUN" ]; then
+    cat >> "$SPEC" <<JSON
+ ,{"file":"06-ci-pipeline.png","url":"https://github.com/mini4141/dotnet-commerce-events/actions/runs/$RUN","waitFor":"build-test","settleMs":3000}
+JSON
+  fi
 fi
 echo "]" >> "$SPEC"
 (cd tests/e2e && npm ci --no-audit --no-fund >/dev/null && node shots.mjs "$(winpath "$ROOT")/$SPEC" "$(winpath "$ROOT")/$P/screenshots")

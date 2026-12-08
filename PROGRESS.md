@@ -14,3 +14,8 @@
 - [x] C# and .NET 8 backend (src/Api)  - [x] Azure Functions and Service Bus (src/Functions)  - [x] SQL Server and T-SQL (sql/, src/Data)
 - [x] CQRS  - [x] Shopify and BigCommerce adapters  - [x] React frontend  - [ ] Azure deployment (phase 2)
 - [x] Build engineering (Jenkinsfile, GitHub Actions, scripts/build.sh)  - [ ] Observability on Azure (phase 2)
+
+## Phase 1 local
+- [x] tests/ reports: xUnit unit and API (4), integration against the Service Bus emulator (4), Playwright e2e (1), all green; CI green on main
+- [x] logs/: headline.txt, servicebus.txt, sql-proc.txt, adapters.txt, build.txt, ci-build-log.txt
+- [x] screenshots 01 to 06

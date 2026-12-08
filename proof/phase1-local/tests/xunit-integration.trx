@@ -1,38 +1,38 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TestRun id="d2e8144a-8353-457a-a5bc-af2a6cb022e2" name="@1463d7faa388 2026-12-08 09:45:44" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
-  <Times creation="2026-12-08T09:45:44.6187108+00:00" queuing="2026-12-08T09:45:44.6187110+00:00" start="2026-12-08T09:45:40.7967804+00:00" finish="2026-12-08T09:45:46.2403373+00:00" />
-  <TestSettings name="default" id="9061b2af-d006-478c-af13-c0ba2533bc78">
-    <Deployment runDeploymentRoot="_1463d7faa388_2026-12-08_09_45_44" />
+<TestRun id="e588938d-b51b-4f05-9bc4-84a129a803a0" name="@460d7973b8d3 2026-12-08 10:06:36" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T10:06:36.2641995+00:00" queuing="2026-12-08T10:06:36.2641996+00:00" start="2026-12-08T10:06:32.0738269+00:00" finish="2026-12-08T10:06:37.3385152+00:00" />
+  <TestSettings name="default" id="073cb223-0594-402b-9c14-2aa656b0ad2d">
+    <Deployment runDeploymentRoot="_460d7973b8d3_2026-12-08_10_06_36" />
   </TestSettings>
   <Results>
-    <UnitTestResult executionId="3f21de43-c79e-4e60-8492-41d1e714a8a5" testId="cb7e5848-7e97-f0b1-0e5b-85d864719333" testName="CommerceEvents.Integration.Tests.StackTests.Event_sales_come_from_the_stored_procedure" computerName="1463d7faa388" duration="00:00:00.0936271" startTime="2026-12-08T09:45:46.1433276+00:00" endTime="2026-12-08T09:45:46.1433278+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f21de43-c79e-4e60-8492-41d1e714a8a5" />
-    <UnitTestResult executionId="b35e9025-df55-4ba0-bde6-013f19bb6c12" testId="1ac729ff-aed4-28e8-7fd5-82d3946a9e8d" testName="CommerceEvents.Integration.Tests.StackTests.Function_reports_the_sync_result_on_the_sync_results_queue" computerName="1463d7faa388" duration="00:00:02.5264083" startTime="2026-12-08T09:45:44.5668540+00:00" endTime="2026-12-08T09:45:44.5668929+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b35e9025-df55-4ba0-bde6-013f19bb6c12" />
-    <UnitTestResult executionId="0f00eea9-0dda-4ec0-804e-63d052b3f50e" testId="43797709-1d2a-7e4a-2a07-c9141627a9fc" testName="CommerceEvents.Integration.Tests.StackTests.Order_flows_api_to_servicebus_to_function_to_storefront_stub" computerName="1463d7faa388" duration="00:00:00.3020512" startTime="2026-12-08T09:45:46.0494603+00:00" endTime="2026-12-08T09:45:46.0494606+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f00eea9-0dda-4ec0-804e-63d052b3f50e" />
-    <UnitTestResult executionId="ac8e4a55-fcb6-491e-8121-a20cb526dc9c" testId="6e629492-1028-6c71-0c86-e4dce6d58fb8" testName="CommerceEvents.Integration.Tests.StackTests.Bigcommerce_order_is_recorded_by_the_second_stub" computerName="1463d7faa388" duration="00:00:01.1780487" startTime="2026-12-08T09:45:45.7470395+00:00" endTime="2026-12-08T09:45:45.7470398+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac8e4a55-fcb6-491e-8121-a20cb526dc9c" />
+    <UnitTestResult executionId="40207551-8b1c-48f5-a965-7eabb928097a" testId="cb7e5848-7e97-f0b1-0e5b-85d864719333" testName="CommerceEvents.Integration.Tests.StackTests.Event_sales_come_from_the_stored_procedure" computerName="460d7973b8d3" duration="00:00:00.1962116" startTime="2026-12-08T10:06:37.2621914+00:00" endTime="2026-12-08T10:06:37.2621916+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="40207551-8b1c-48f5-a965-7eabb928097a" />
+    <UnitTestResult executionId="a68faefd-8686-40de-a74e-f60739d2db6f" testId="6e629492-1028-6c71-0c86-e4dce6d58fb8" testName="CommerceEvents.Integration.Tests.StackTests.Bigcommerce_order_is_recorded_by_the_second_stub" computerName="460d7973b8d3" duration="00:00:01.1703606" startTime="2026-12-08T10:06:36.7185535+00:00" endTime="2026-12-08T10:06:36.7185536+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a68faefd-8686-40de-a74e-f60739d2db6f" />
+    <UnitTestResult executionId="24ec59a6-82f2-48a7-9bd3-3a8e81c3bf80" testId="1ac729ff-aed4-28e8-7fd5-82d3946a9e8d" testName="CommerceEvents.Integration.Tests.StackTests.Function_reports_the_sync_result_on_the_sync_results_queue" computerName="460d7973b8d3" duration="00:00:01.1356177" startTime="2026-12-08T10:06:35.5462769+00:00" endTime="2026-12-08T10:06:35.5463452+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="24ec59a6-82f2-48a7-9bd3-3a8e81c3bf80" />
+    <UnitTestResult executionId="c774ba4a-1b23-4ace-b336-ba1b23d9b0ea" testId="43797709-1d2a-7e4a-2a07-c9141627a9fc" testName="CommerceEvents.Integration.Tests.StackTests.Order_flows_api_to_servicebus_to_function_to_storefront_stub" computerName="460d7973b8d3" duration="00:00:00.3465496" startTime="2026-12-08T10:06:37.0656683+00:00" endTime="2026-12-08T10:06:37.0656685+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c774ba4a-1b23-4ace-b336-ba1b23d9b0ea" />
   </Results>
   <TestDefinitions>
     <UnitTest name="CommerceEvents.Integration.Tests.StackTests.Function_reports_the_sync_result_on_the_sync_results_queue" storage="/src/tests/integration.tests/bin/release/net8.0/commerceevents.integration.tests.dll" id="1ac729ff-aed4-28e8-7fd5-82d3946a9e8d">
-      <Execution id="b35e9025-df55-4ba0-bde6-013f19bb6c12" />
+      <Execution id="24ec59a6-82f2-48a7-9bd3-3a8e81c3bf80" />
       <TestMethod codeBase="/src/tests/Integration.Tests/bin/Release/net8.0/CommerceEvents.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CommerceEvents.Integration.Tests.StackTests" name="Function_reports_the_sync_result_on_the_sync_results_queue" />
     </UnitTest>
     <UnitTest name="CommerceEvents.Integration.Tests.StackTests.Bigcommerce_order_is_recorded_by_the_second_stub" storage="/src/tests/integration.tests/bin/release/net8.0/commerceevents.integration.tests.dll" id="6e629492-1028-6c71-0c86-e4dce6d58fb8">
-      <Execution id="ac8e4a55-fcb6-491e-8121-a20cb526dc9c" />
+      <Execution id="a68faefd-8686-40de-a74e-f60739d2db6f" />
       <TestMethod codeBase="/src/tests/Integration.Tests/bin/Release/net8.0/CommerceEvents.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CommerceEvents.Integration.Tests.StackTests" name="Bigcommerce_order_is_recorded_by_the_second_stub" />
     </UnitTest>
     <UnitTest name="CommerceEvents.Integration.Tests.StackTests.Order_flows_api_to_servicebus_to_function_to_storefront_stub" storage="/src/tests/integration.tests/bin/release/net8.0/commerceevents.integration.tests.dll" id="43797709-1d2a-7e4a-2a07-c9141627a9fc">
-      <Execution id="0f00eea9-0dda-4ec0-804e-63d052b3f50e" />
+      <Execution id="c774ba4a-1b23-4ace-b336-ba1b23d9b0ea" />
       <TestMethod codeBase="/src/tests/Integration.Tests/bin/Release/net8.0/CommerceEvents.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CommerceEvents.Integration.Tests.StackTests" name="Order_flows_api_to_servicebus_to_function_to_storefront_stub" />
     </UnitTest>
     <UnitTest name="CommerceEvents.Integration.Tests.StackTests.Event_sales_come_from_the_stored_procedure" storage="/src/tests/integration.tests/bin/release/net8.0/commerceevents.integration.tests.dll" id="cb7e5848-7e97-f0b1-0e5b-85d864719333">
-      <Execution id="3f21de43-c79e-4e60-8492-41d1e714a8a5" />
+      <Execution id="40207551-8b1c-48f5-a965-7eabb928097a" />
       <TestMethod codeBase="/src/tests/Integration.Tests/bin/Release/net8.0/CommerceEvents.Integration.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CommerceEvents.Integration.Tests.StackTests" name="Event_sales_come_from_the_stored_procedure" />
     </UnitTest>
   </TestDefinitions>
   <TestEntries>
-    <TestEntry testId="cb7e5848-7e97-f0b1-0e5b-85d864719333" executionId="3f21de43-c79e-4e60-8492-41d1e714a8a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="1ac729ff-aed4-28e8-7fd5-82d3946a9e8d" executionId="b35e9025-df55-4ba0-bde6-013f19bb6c12" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="43797709-1d2a-7e4a-2a07-c9141627a9fc" executionId="0f00eea9-0dda-4ec0-804e-63d052b3f50e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
-    <TestEntry testId="6e629492-1028-6c71-0c86-e4dce6d58fb8" executionId="ac8e4a55-fcb6-491e-8121-a20cb526dc9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb7e5848-7e97-f0b1-0e5b-85d864719333" executionId="40207551-8b1c-48f5-a965-7eabb928097a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e629492-1028-6c71-0c86-e4dce6d58fb8" executionId="a68faefd-8686-40de-a74e-f60739d2db6f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ac729ff-aed4-28e8-7fd5-82d3946a9e8d" executionId="24ec59a6-82f2-48a7-9bd3-3a8e81c3bf80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="43797709-1d2a-7e4a-2a07-c9141627a9fc" executionId="c774ba4a-1b23-4ace-b336-ba1b23d9b0ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
   </TestEntries>
   <TestLists>
     <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
@@ -42,10 +42,10 @@
     <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
     <Output>
       <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)
-[xUnit.net 00:00:00.29]   Discovering: CommerceEvents.Integration.Tests
-[xUnit.net 00:00:00.35]   Discovered:  CommerceEvents.Integration.Tests
-[xUnit.net 00:00:00.36]   Starting:    CommerceEvents.Integration.Tests
-[xUnit.net 00:00:04.56]   Finished:    CommerceEvents.Integration.Tests
+[xUnit.net 00:00:00.97]   Discovering: CommerceEvents.Integration.Tests
+[xUnit.net 00:00:01.02]   Discovered:  CommerceEvents.Integration.Tests
+[xUnit.net 00:00:01.03]   Starting:    CommerceEvents.Integration.Tests
+[xUnit.net 00:00:03.95]   Finished:    CommerceEvents.Integration.Tests
 </StdOut>
     </Output>
   </ResultSummary>
