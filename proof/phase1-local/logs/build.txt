@@ -4,7 +4,7 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:32.80
+Time Elapsed 00:00:23.77
 
 # web: tsc and vite build
 
@@ -19,6 +19,6 @@ computing gzip size...
 [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.27 kB[22m
 [2mdist/[22m[35massets/index-CuZoEs7P.css  [39m[1m[2m  0.96 kB[22m[1m[22m[2m │ gzip:  0.49 kB[22m
 [2mdist/[22m[36massets/index-9LNGjtqO.js   [39m[1m[2m146.19 kB[22m[1m[22m[2m │ gzip: 46.92 kB[22m
-[32m✓ built in 831ms[39m
+[32m✓ built in 904ms[39m
 
 # scripts/build.sh is what the Jenkinsfile and the GitHub Actions job run; the CI log is in ci-build-log.txt

@@ -24,7 +24,7 @@ public sealed class ServiceBusPublisher(ServiceBusClient client, ILogger<Service
             ContentType = "application/json"
         };
         await _sender.SendMessageAsync(sb, ct);
-        logger.LogInformation("Published OrderCreated {OrderId} to topic orders", message.OrderId);
+        logger.LogInformation("Published OrderCreated {OrderId} to topic orders correlation {CorrelationId}", message.OrderId, message.CorrelationId);
     }
 
     public ValueTask DisposeAsync() => _sender.DisposeAsync();

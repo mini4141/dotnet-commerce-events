@@ -19,3 +19,15 @@
 - [x] tests/ reports: xUnit unit and API (4), integration against the Service Bus emulator (4), Playwright e2e (1), all green; CI green on main
 - [x] logs/: headline.txt, servicebus.txt, sql-proc.txt, adapters.txt, build.txt, ci-build-log.txt
 - [x] screenshots 01 to 06
+
+## Phase 2 cloud (partial)
+- [x] smoke test on Azure (logs/smoke.txt), resources.txt, Application Insights request and dependency telemetry
+- [ ] cloud screenshots and cloud Playwright run: not captured (stack destroyed on request)
+- [ ] worker log lines in Application Insights: not working, see docs/DECISIONS.md
+- Window 2026-12-08 10:09:51Z to 11:36:59Z (87 min). Cost estimate under USD 3 (Service Bus Standard, Flex Function, Container Apps, serverless SQL, ACR Basic).
+
+## Phase 3 destroy
+- [x] destroy.sh (terraform errored, group delete fallback), workspace purged, verify-destroyed.sh exit 0 (proof/phase3-destroy/)
+
+## Phase 4 write-up
+- [x] docs/PORTFOLIO.md, README.md, proof/README.md, docs/AI_USAGE.md

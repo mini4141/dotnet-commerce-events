@@ -1,0 +1,25 @@
+# Deployed Azure resources (az resource list, group rg-dotnet-commerce-events, region southeastasia)
+Name                                  Location       Project                 Ephemeral
+------------------------------------  -------------  ----------------------  -----------
+acrdcem5q8o                           southeastasia  dotnet-commerce-events  true
+asp-dotnet-commerce-events            southeastasia  dotnet-commerce-events  true
+sb-dce-m5q8o                          southeastasia  dotnet-commerce-events  true
+stdcem5q8o                            southeastasia  dotnet-commerce-events  true
+sql-dce-m5q8o                         southeastasia  dotnet-commerce-events  true
+log-dotnet-commerce-events            southeastasia  dotnet-commerce-events  true
+appi-dotnet-commerce-events           southeastasia  dotnet-commerce-events  true
+cae-dotnet-commerce-events            southeastasia  dotnet-commerce-events  true
+sql-dce-m5q8o/master                  southeastasia
+sql-dce-m5q8o/commerce                southeastasia  dotnet-commerce-events  true
+ca-stub                               southeastasia  dotnet-commerce-events  true
+ca-api                                southeastasia  dotnet-commerce-events  true
+ca-web                                southeastasia  dotnet-commerce-events  true
+func-dce-m5q8o                        southeastasia  dotnet-commerce-events  true
+Application Insights Smart Detection  global
+
+# Container Apps
+ca-stub
+ca-api
+ca-web
+
+# Service Bus entities

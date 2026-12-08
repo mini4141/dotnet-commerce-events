@@ -9,4 +9,4 @@ A total of 1 test files matched the specified pattern.
 WARNING: Overwriting results file: /src/proof/phase1-local/tests/xunit-unit-api.trx
 Results File: /src/proof/phase1-local/tests/xunit-unit-api.trx
 
-Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 85 ms - CommerceEvents.Api.Tests.dll (net8.0)
+Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 77 ms - CommerceEvents.Api.Tests.dll (net8.0)

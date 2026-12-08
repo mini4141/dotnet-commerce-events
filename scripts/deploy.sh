@@ -42,7 +42,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
             p = os.path.join(root, f)
             z.write(p, os.path.relpath(p, src).replace(os.sep, '/'))
 " "$(winpath "$ROOT")/.local/func-publish" "$(winpath "$ROOT")/.local/func.zip"
-az functionapp deployment source config-zip -g "$RG_NAME" -n "$FUNC" --src "$(winpath "$ROOT")/.local/func.zip" --subscription "$SUB" -o none
+az functionapp deployment source config-zip -g "$RG_NAME" -n "$FUNC" --src "$(winpath "$ROOT")/.local/func.zip" --subscription "$SUB" -o none 2>&1 | grep -v "Failed to fetch host key" || true
 echo "waiting for the function to register"
 for i in $(seq 1 40); do
   n="$(az functionapp function list -g "$RG_NAME" -n "$FUNC" --subscription "$SUB" --query 'length(@)' -o tsv 2>/dev/null || echo 0)"

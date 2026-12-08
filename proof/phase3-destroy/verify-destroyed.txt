@@ -1,0 +1,11 @@
+verify-destroyed 2026-12-08T11:42:29Z (subscription id redacted)
+ok    resource group rg-dotnet-commerce-events exists: false
+ok    SQL servers: none
+ok    Service Bus namespaces: none
+ok    Container Apps environments: none
+ok    Container Apps: none
+ok    Function apps and plans: none
+ok    Container registries: none
+ok    Any resource tagged Project=dotnet-commerce-events: none
+ok    Log Analytics workspaces (incl. soft-deleted): none
+RESULT: nothing billable left

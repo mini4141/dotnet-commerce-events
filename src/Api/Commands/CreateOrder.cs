@@ -45,7 +45,7 @@ public class CreateOrderHandler(CommerceDb db, IEventPublisher publisher, ICorre
         order.Total = order.Items.Sum(i => Prices.GetValueOrDefault(i.Sku, 10m) * i.Qty);
         db.Orders.Add(order);
         await db.SaveChangesAsync(ct);
-        logger.LogInformation("Command CreateOrder stored order {OrderId} total {Total}", order.Id, order.Total);
+        logger.LogInformation("Command CreateOrder stored order {OrderId} total {Total} correlation {CorrelationId}", order.Id, order.Total, correlation.Id);
         await publisher.PublishOrderCreatedAsync(new OrderCreated(order.Id, order.EventId, order.Channel, order.Total, order.CorrelationId), ct);
         return new CreateOrderResult(order.Id, order.Status, order.CorrelationId, order.Total);
     }

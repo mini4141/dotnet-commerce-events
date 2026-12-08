@@ -1,0 +1,9 @@
+# Headline: one order, one correlation id (proof-175419)
+## 1. POST https://ca-api.orangesmoke-b4c98127.southeastasia.azurecontainerapps.io/orders -> command stored and event published
+{"id":"56a768d0-f7c3-4b6e-b3ee-5de8698e9af1","status":"New","correlationId":"proof-175419","total":102}
+## 2. GET https://ca-api.orangesmoke-b4c98127.southeastasia.azurecontainerapps.io/orders (query) -> status after the Function ran
+[{"id":"56a768d0-f7c3-4b6e-b3ee-5de8698e9af1","eventId":1,"total":102.00,"status":"Synced","channel":"shopify","correlationId":"proof-175419","createdAt":"2026-12-08T10:54:20.9266278","items":["2 x TICKET-GA","1 x MUG"]}
+
+## 3. Storefront stub received the call with the same correlation id
+[{"adapter":"shopify","externalId":1005,"correlationId":"proof-175419","receivedAt":"2026-12-08T10:54:21.0420185Z","body":{"order":{"name":"#56a768d0","total_price":"102.00","line_items":[{"sku":"TICKET-GA","quantity":2}
+

@@ -295,34 +295,45 @@ resource "azurerm_storage_account" "func" {
   tags                     = local.tags
 }
 
+resource "azurerm_storage_container" "func_deploy" {
+  name                  = "function-releases"
+  storage_account_id    = azurerm_storage_account.func.id
+  container_access_type = "private"
+}
+
+# Flex Consumption (FC1): the subscription has no Y1 Consumption quota.
 resource "azurerm_service_plan" "func" {
   name                = "asp-${var.name}"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
   os_type             = "Linux"
-  sku_name            = "Y1" # Consumption
+  sku_name            = "FC1"
   tags                = local.tags
 }
 
-resource "azurerm_linux_function_app" "func" {
-  name                       = "func-dce-${local.suffix}"
-  location                   = azurerm_resource_group.rg.location
-  resource_group_name        = azurerm_resource_group.rg.name
-  service_plan_id            = azurerm_service_plan.func.id
-  storage_account_name       = azurerm_storage_account.func.name
-  storage_account_access_key = azurerm_storage_account.func.primary_access_key
-  https_only                 = true
-  tags                       = local.tags
+resource "azurerm_function_app_flex_consumption" "func" {
+  name                = "func-dce-${local.suffix}"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  service_plan_id     = azurerm_service_plan.func.id
+  tags                = local.tags
+
+  storage_container_type      = "blobContainer"
+  storage_container_endpoint  = "${azurerm_storage_account.func.primary_blob_endpoint}${azurerm_storage_container.func_deploy.name}"
+  storage_authentication_type = "StorageAccountConnectionString"
+  storage_access_key          = azurerm_storage_account.func.primary_access_key
+
+  runtime_name           = "dotnet-isolated"
+  runtime_version        = "8.0"
+  maximum_instance_count = 40
+  instance_memory_in_mb  = 2048
 
   site_config {
     application_insights_connection_string = azurerm_application_insights.ai.connection_string
-    application_stack {
-      dotnet_version              = "8.0"
-      use_dotnet_isolated_runtime = true
-    }
   }
 
   app_settings = {
+    AzureWebJobsStorage = azurerm_storage_account.func.primary_connection_string
     ServiceBus          = azurerm_servicebus_namespace.sb.default_primary_connection_string
     SQL_CONNECTION      = local.sql_connection
     STOREFRONT_BASE_URL = "https://${azurerm_container_app.stub.ingress[0].fqdn}"

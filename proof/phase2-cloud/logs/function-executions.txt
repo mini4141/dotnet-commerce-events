@@ -1,0 +1,18 @@
+# Application Insights: telemetry for correlation id proof-173745 (API, Function, storefront stub)
+## traces (time, role, message)
+2026-12-08T10:37:58.6315959Z  func-dce-m5q8o  No store type was specified for the decimal property 'Revenue' on entity type 'EventSalesRow'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+
+## requests and dependencies in the last 30 minutes (role, name, count)
+dependency  ca-api  SQL: commerce  88
+request  ca-api  GET /orders  79
+request  ca-api  GET /events  5
+dependency  func-dce-m5q8o  SQL: tcp:sql-dce-m5q8o.database.windows.net,1433 | commerce  4
+request  ca-api  POST /orders  3
+dependency  func-dce-m5q8o  ServiceBusSender.Send  3
+dependency  func-dce-m5q8o  Message  3
+dependency  func-dce-m5q8o  Invoke  2
+dependency  func-dce-m5q8o  POST /bigcommerce/stores/demo/v2/orders  1
+request  ca-api  GET /events/sales  1
+dependency  func-dce-m5q8o  POST /shopify/admin/api/2024-01/orders.json  1
+
+## Function executions (Service Bus trigger)

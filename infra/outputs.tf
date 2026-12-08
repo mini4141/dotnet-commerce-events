@@ -11,7 +11,7 @@ output "acr_login_server" {
 }
 
 output "function_app" {
-  value = azurerm_linux_function_app.func.name
+  value = azurerm_function_app_flex_consumption.func.name
 }
 
 output "web_url" {

@@ -1,8 +1,8 @@
-      Function SyncOrder pushed 516c9b18-0bdf-4c2e-b6b6-e1246ced4f2f to bigcommerce external id 1007, status Synced, correlation dd2dd987c3814dc7b7390dd360b75ed8
-      Executed 'Functions.SyncOrder' (Succeeded, Id=a1a76db5-6de9-41d6-bb16-8bc62e5c49a8, Duration=49ms)
-      Function SyncOrder received OrderCreated c2c1522a-c2da-4f30-b093-ad4855f9cd9a correlation proof-170655
-      Function SyncOrder pushed c2c1522a-c2da-4f30-b093-ad4855f9cd9a to shopify external id 1008, status Synced, correlation proof-170655
-      Executed 'Functions.SyncOrder' (Succeeded, Id=da786472-aeab-4379-8ad4-6f5f024db8d0, Duration=58ms)
-      Function SyncOrder received OrderCreated 6e1ad8cb-a88e-4640-a92a-f138a74952cc correlation proof-170757
-      Function SyncOrder pushed 6e1ad8cb-a88e-4640-a92a-f138a74952cc to shopify external id 1009, status Synced, correlation proof-170757
-      Executed 'Functions.SyncOrder' (Succeeded, Id=335b2363-a71b-4bd2-aa72-18e9f5b80730, Duration=58ms)
+      Function SyncOrder pushed cb91f8d9-beb2-48c7-8c1c-b65d6ecf6962 to shopify external id 1006, status Synced, correlation it-99cb484ed858
+      Executed 'Functions.SyncOrder' (Succeeded, Id=196acfc6-b42d-490b-8a6b-f6fc33b227db, Duration=27ms)
+      Function SyncOrder received OrderCreated 1a33ede9-5d92-438b-934a-55d889dfb699 correlation 28b9cdfa9339422e9d38dd8e03668e36
+      Function SyncOrder pushed 1a33ede9-5d92-438b-934a-55d889dfb699 to bigcommerce external id 1007, status Synced, correlation 28b9cdfa9339422e9d38dd8e03668e36
+      Executed 'Functions.SyncOrder' (Succeeded, Id=2327abf0-50ff-4dc0-8138-22239ca20398, Duration=36ms)
+      Function SyncOrder received OrderCreated ab4665ce-4f47-473c-94c7-1a0815d841d2 correlation proof-185130
+      Function SyncOrder pushed ab4665ce-4f47-473c-94c7-1a0815d841d2 to shopify external id 1008, status Synced, correlation proof-185130
+      Executed 'Functions.SyncOrder' (Succeeded, Id=bf772cb8-61f7-4a73-83ad-935ea7ab2f3a, Duration=34ms)

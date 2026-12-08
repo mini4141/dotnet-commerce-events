@@ -1,13 +1,13 @@
 > EXEC dbo.usp_event_sales  (sales per event, the admin summary reads this)
 EventId EventName Capacity Orders SyncedOrders TicketsSold Revenue
 ------- --------- -------- ------ ------------ ----------- -------
-1 Harbour Lights Festival 5000 6 6 12 864.00
+1 Harbour Lights Festival 5000 5 5 10 762.00
 2 Night Market Live 1200 2 2 0 100.00
 3 Indie Film Weekend 400 1 1 0 24.00
 
 > SELECT status, COUNT(*) FROM orders GROUP BY status
 status n
 ------ -
-Synced 9
+Synced 8
 
 (1 rows affected)

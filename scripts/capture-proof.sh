@@ -57,15 +57,55 @@ if [ "$1" = phase1 ]; then
     gh run view "$RUN" --log 2>/dev/null | awk -F'	' '$2 ~ /Build, unit and API tests/ {sub(/^ï»¿/,"",$3); print $3}' | sed -E 's/\[[0-9;]*m//g' | head -300 > "$P/logs/ci-build-log.txt" || true
   fi
 fi
-dc logs --no-color --no-log-prefix functions 2>&1 | grep -E "Executed 'Functions.SyncOrder'|Function SyncOrder" | tail -8 > "$P/logs/function-executions.txt" 2>/dev/null || true
+if [ "$1" = phase1 ]; then
+  dc logs --no-color --no-log-prefix functions 2>&1 | grep -E "Executed 'Functions.SyncOrder'|Function SyncOrder" | tail -8 > "$P/logs/function-executions.txt" 2>/dev/null || true
+else
+  # Cloud: resources, App Insights traces for the headline correlation id, e2e against the Azure admin
+  SUB="$(az_sub)"; export TF_VAR_subscription_id="$SUB" ARM_SUBSCRIPTION_ID="$SUB"
+  AID="$(tfout app_insights_app_id)"
+  aiq() { az rest --method post --resource https://api.applicationinsights.io --url "https://api.applicationinsights.io/v1/apps/$AID/query" --body "{\"query\":\"$1\"}" --query "tables[0].rows" -o json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const r of JSON.parse(s))console.log(r.map(x=>String(x).replace(/\s+/g," ")).join("  "))})'; }
+  echo "waiting for Application Insights ingestion of $CORR"
+  for i in $(seq 1 40); do n="$(az rest --method post --resource https://api.applicationinsights.io --url "https://api.applicationinsights.io/v1/apps/$AID/query" --body "{\"query\":\"traces | where message has '$CORR' | where cloud_RoleName startswith 'func' | count\"}" --query "tables[0].rows[0][0]" -o tsv 2>/dev/null || echo 0)"; [ "${n:-0}" -ge 1 ] && break; sleep 15; done
+  {
+    echo "# Application Insights: telemetry for correlation id $CORR (API, Function, storefront stub)"
+    echo "## traces (time, role, message)"
+    aiq "traces | where message has '$CORR' or tostring(customDimensions) has '$CORR' | order by timestamp asc | project timestamp, cloud_RoleName, message"
+    echo; echo "## requests and dependencies in the last 30 minutes (role, name, count)"
+    aiq "union requests, dependencies | where timestamp > ago(30m) | where name !has 'healthz' | summarize n=count() by itemType, cloud_RoleName, name | order by n desc | take 12"
+    echo; echo "## Function executions (Service Bus trigger)"
+    aiq "traces | where timestamp > ago(30m) | where message startswith 'Executed Functions.SyncOrder' or message has 'Function SyncOrder' | order by timestamp desc | take 8 | project timestamp, cloud_RoleName, message"
+  } > "$P/logs/appinsights-traces.txt"
+  cp "$P/logs/appinsights-traces.txt" "$P/logs/function-executions.txt"
+  {
+    echo "# Deployed Azure resources (az resource list, group rg-$SLUG, region $LOCATION)"
+    az resource list -g "$RG" --subscription "$SUB" --query "[].{name:name, type:type, location:location, project:tags.Project, ephemeral:tags.Ephemeral}" -o table
+    echo; echo "# Container Apps"
+    az resource list -g "$RG" --subscription "$SUB" --resource-type Microsoft.App/containerApps --query "[].name" -o tsv
+    echo; echo "# Service Bus entities"
+    SBN="$(tfout servicebus_namespace)"
+    az servicebus topic list -g "$RG" --namespace-name "$SBN" --subscription "$SUB" --query "[].name" -o tsv | sed 's/^/topic  /'
+    az servicebus topic subscription list -g "$RG" --namespace-name "$SBN" --topic-name orders --subscription "$SUB" --query "[].name" -o tsv | sed 's/^/subscription  orders\//'
+    az servicebus queue list -g "$RG" --namespace-name "$SBN" --subscription "$SUB" --query "[].name" -o tsv | sed 's/^/queue  /'
+    echo; echo "# Azure SQL"
+    az sql db list -g "$RG" --server "$(tfout sql_server)" --subscription "$SUB" --query "[?name!='master'].{name:name, sku:currentSku.name, autoPauseMinutes:autoPauseDelay, zoneRedundant:zoneRedundant}" -o table
+    echo; echo "# Function app"
+    az functionapp show -g "$RG" -n "$(tfout function_app)" --subscription "$SUB" --query "{name:name, state:state, kind:kind, runtime:siteConfig.linuxFxVersion}" -o table 2>/dev/null || true
+    echo; echo "# Cloud window"; echo "start $(cat .local/cloud-start.txt)"; echo "captured $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  } > "$P/resources.txt"
+  cp "$P/logs/smoke.txt" "$P/tests/smoke.txt" 2>/dev/null || true
+  echo "== e2e against Azure"
+  (cd tests/e2e && npm ci --no-audit --no-fund >/dev/null && WEB_URL="$WEB" PW_CHANNEL="${PW_CHANNEL-chrome}" JUNIT_OUT="$(winpath "$ROOT")/$P/tests/playwright-junit.xml" SHOT="$(winpath "$ROOT")/$P/screenshots/04-cloud-e2e-create-order.png" npx playwright test 2>&1 | tee "$ROOT/$P/tests/playwright.log" | tail -6)
+fi
 
+echo "== redact"
+"$ROOT/scripts/redact.sh" "$P"/logs/*.txt "$P"/logs/*.json "$P"/resources.txt "$P"/tests/smoke.txt 2>/dev/null || true
 echo "== screenshots"
 SPEC=.local/shots-spec.json
 cat > "$SPEC" <<JSON
 [
  {"file":"01-${PFX}admin-orders.png","url":"$WEB/","waitFor":"Synced","settleMs":2500},
  {"file":"02-${PFX}headline-correlation.png","textFile":"$(winpath "$ROOT")/$P/logs/headline.txt","title":"One order, one correlation id: API -> Service Bus -> Function -> storefront stub"},
- {"file":"03-${PFX}function-and-servicebus-log.png","textFile":"$(winpath "$ROOT")/$P/logs/$( [ "$1" = phase1 ] && echo servicebus.txt || echo function-executions.txt )","title":"Service Bus trigger and Function log"}
+ {"file":"03-${PFX}function-and-servicebus-log.png","textFile":"$(winpath "$ROOT")/$P/logs/$( [ "$1" = phase1 ] && echo servicebus.txt || echo appinsights-traces.txt )","title":"$( [ "$1" = phase1 ] && echo "Service Bus trigger and Function log" || echo "Application Insights: traces for the headline order across API, Function and stub" )"}
 JSON
 if [ "$1" = phase1 ]; then
   cat >> "$SPEC" <<JSON
@@ -79,7 +119,11 @@ JSON
 JSON
   fi
 fi
+if [ "$1" = phase2 ]; then
+  cat >> "$SPEC" <<JSON
+ ,{"file":"05-cloud-resources.png","textFile":"$(winpath "$ROOT")/$P/resources.txt","title":"Azure resources in rg-$SLUG"}
+JSON
+fi
 echo "]" >> "$SPEC"
 (cd tests/e2e && npm ci --no-audit --no-fund >/dev/null && node shots.mjs "$(winpath "$ROOT")/$SPEC" "$(winpath "$ROOT")/$P/screenshots")
-"$ROOT/scripts/redact.sh" "$P"/logs/*.txt "$P"/logs/*.json 2>/dev/null || true
 echo "proof captured in $P"
