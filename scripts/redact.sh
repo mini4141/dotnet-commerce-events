@@ -7,6 +7,7 @@ TEN="$(az account show --query tenantId -o tsv 2>/dev/null | tr -d '[:space:]' |
 for f in "$@"; do
   [ -f "$f" ] || continue
   [ -n "$SUB" ] && sed -i "s/$SUB/<SUBSCRIPTION_ID>/gI" "$f"
+  [ -n "$SUB" ] && sed -i "s/${SUB:0:8}[-0-9a-f]*/<SUBSCRIPTION_ID>/gI" "$f"
   [ -n "$TEN" ] && sed -i "s/$TEN/<TENANT_ID>/gI" "$f"
   sed -E -i \
     -e 's/(AccountKey|SharedAccessKey|Password|pwd|InstrumentationKey)=[^;"[:space:]]+/\1=<REDACTED>/Ig' \
