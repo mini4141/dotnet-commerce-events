@@ -16,7 +16,7 @@ dotnet_sdk dotnet test tests/Api.Tests -c Release --nologo --logger "trx;LogFile
 
 echo "== stack"
 dc up -d --build
-for i in $(seq 1 60); do curl -fsS http://localhost:8080/api/events >/dev/null 2>&1 && break; sleep 3; done
+"$ROOT/scripts/wait-ready.sh"
 "$ROOT/scripts/seed.sh"
 
 echo "== layer 2: integration tests (API -> Service Bus emulator -> Function -> storefront stub)"

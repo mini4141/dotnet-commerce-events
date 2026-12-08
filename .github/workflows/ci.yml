@@ -27,7 +27,7 @@ jobs:
         run: |
           cp .env.example .env
           docker compose up -d --build
-          for i in $(seq 1 90); do curl -fsS http://localhost:8080/api/events >/dev/null 2>&1 && break; sleep 3; done
+          scripts/wait-ready.sh
       - name: Integration tests
         run: |
           scripts/seed.sh
