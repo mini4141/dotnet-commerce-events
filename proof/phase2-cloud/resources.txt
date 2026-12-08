@@ -1,20 +1,20 @@
 # Deployed Azure resources (az resource list, group rg-dotnet-commerce-events, region southeastasia)
 Name                                  Location       Project                 Ephemeral
 ------------------------------------  -------------  ----------------------  -----------
-acrdcem5q8o                           southeastasia  dotnet-commerce-events  true
+acrdcezjg8n                           southeastasia  dotnet-commerce-events  true
+sql-dce-zjg8n                         southeastasia  dotnet-commerce-events  true
+stdcezjg8n                            southeastasia  dotnet-commerce-events  true
+sb-dce-zjg8n                          southeastasia  dotnet-commerce-events  true
 asp-dotnet-commerce-events            southeastasia  dotnet-commerce-events  true
-sb-dce-m5q8o                          southeastasia  dotnet-commerce-events  true
-stdcem5q8o                            southeastasia  dotnet-commerce-events  true
-sql-dce-m5q8o                         southeastasia  dotnet-commerce-events  true
 log-dotnet-commerce-events            southeastasia  dotnet-commerce-events  true
+sql-dce-zjg8n/master                  southeastasia
 appi-dotnet-commerce-events           southeastasia  dotnet-commerce-events  true
 cae-dotnet-commerce-events            southeastasia  dotnet-commerce-events  true
-sql-dce-m5q8o/master                  southeastasia
-sql-dce-m5q8o/commerce                southeastasia  dotnet-commerce-events  true
+sql-dce-zjg8n/commerce                southeastasia  dotnet-commerce-events  true
 ca-stub                               southeastasia  dotnet-commerce-events  true
 ca-api                                southeastasia  dotnet-commerce-events  true
+func-dce-zjg8n                        southeastasia  dotnet-commerce-events  true
 ca-web                                southeastasia  dotnet-commerce-events  true
-func-dce-m5q8o                        southeastasia  dotnet-commerce-events  true
 Application Insights Smart Detection  global
 
 # Container Apps
@@ -23,3 +23,20 @@ ca-api
 ca-web
 
 # Service Bus entities
+topic  orders
+subscription  orders/sync
+queue  sync-results
+
+# Azure SQL
+Name      Sku          AutoPauseMinutes    ZoneRedundant
+--------  -----------  ------------------  ---------------
+commerce  GP_S_Gen5_1  60                  False
+
+# Function app
+Name            Kind
+--------------  -----------------
+func-dce-zjg8n  functionapp,linux
+
+# Cloud window
+start 2026-12-08T12:41:03Z
+captured 2026-12-08T13:09:31Z

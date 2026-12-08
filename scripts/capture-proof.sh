@@ -65,7 +65,7 @@ else
   AID="$(tfout app_insights_app_id)"
   aiq() { az rest --method post --resource https://api.applicationinsights.io --url "https://api.applicationinsights.io/v1/apps/$AID/query" --body "{\"query\":\"$1\"}" --query "tables[0].rows" -o json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const r of JSON.parse(s))console.log(r.map(x=>String(x).replace(/\s+/g," ")).join("  "))})'; }
   echo "waiting for Application Insights ingestion of $CORR"
-  for i in $(seq 1 40); do n="$(az rest --method post --resource https://api.applicationinsights.io --url "https://api.applicationinsights.io/v1/apps/$AID/query" --body "{\"query\":\"traces | where message has '$CORR' | where cloud_RoleName startswith 'func' | count\"}" --query "tables[0].rows[0][0]" -o tsv 2>/dev/null || echo 0)"; [ "${n:-0}" -ge 1 ] && break; sleep 15; done
+  for i in $(seq 1 20); do n="$(az rest --method post --resource https://api.applicationinsights.io --url "https://api.applicationinsights.io/v1/apps/$AID/query" --body "{\"query\":\"traces | where message has '$CORR' and message has 'Function SyncOrder' | count\"}" --query "tables[0].rows[0][0]" -o tsv 2>/dev/null || echo 0)"; [ "${n:-0}" -ge 1 ] && break; sleep 15; done
   {
     echo "# Application Insights: telemetry for correlation id $CORR (API, Function, storefront stub)"
     echo "## traces (time, role, message)"

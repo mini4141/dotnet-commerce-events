@@ -16,16 +16,17 @@
 | `phase1-local/screenshots/01-admin-orders.png` | React admin with synced orders and sales summary |
 | `phase1-local/screenshots/02` to `06` | Headline log, Function log, SQL procedure, adapter calls, green CI run |
 
-## Phase 2: Azure (partial)
+## Phase 2: Azure
 
 | File | Proves |
 |---|---|
-| `phase2-cloud/logs/smoke.txt` | Same headline flow on Azure: order `New` to `Synced`, stub call with the same correlation id, sales from Azure SQL |
-| `phase2-cloud/logs/headline.txt` | A second cloud order with its correlation id |
-| `phase2-cloud/logs/appinsights-traces.txt` | Application Insights requests and dependencies: API to SQL, Function to Service Bus and to both stub endpoints |
-| `phase2-cloud/resources.txt` | Deployed resources in `rg-dotnet-commerce-events` |
-
-Not captured: cloud screenshots, cloud Playwright run, and the Function's own log lines in Application Insights (see `docs/DECISIONS.md`).
+| `phase2-cloud/screenshots/01-cloud-admin-orders.png` | Admin on Azure Container Apps with synced orders and Azure SQL sales |
+| `phase2-cloud/screenshots/02-cloud-headline-correlation.png` | One order, one correlation id across command, status and stub on Azure |
+| `phase2-cloud/screenshots/03-cloud-function-and-servicebus-log.png` | Application Insights traces: API, Function (Service Bus trigger) with the same correlation id |
+| `phase2-cloud/screenshots/04-cloud-e2e-create-order.png` | Playwright creating an order in the Azure admin |
+| `phase2-cloud/screenshots/05-cloud-resources.png`, `resources.txt` | Deployed resources in `rg-dotnet-commerce-events` |
+| `phase2-cloud/tests/playwright-junit.xml`, `smoke.txt` | Cloud e2e (1 pass) and smoke test (`Synced` in about 10 s) |
+| `phase2-cloud/logs/appinsights-traces.txt` | Traces for the headline order plus requests and dependencies |
 
 ## Phase 3: destroy
 

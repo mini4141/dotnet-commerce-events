@@ -1,18 +1,26 @@
-# Application Insights: telemetry for correlation id proof-173745 (API, Function, storefront stub)
+# Application Insights: telemetry for correlation id proof-200647 (API, Function, storefront stub)
 ## traces (time, role, message)
-2026-12-08T10:37:58.6315959Z  func-dce-m5q8o  No store type was specified for the decimal property 'Revenue' on entity type 'EventSalesRow'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08T13:06:48.7663412Z  ca-api  Command CreateOrder stored order 908a9884-2f81-4de0-85d9-64b7fb227c5d total 102 correlation proof-200647
+2026-12-08T13:06:48.7823689Z  ca-api  Published OrderCreated 908a9884-2f81-4de0-85d9-64b7fb227c5d to topic orders correlation proof-200647
+2026-12-08T13:06:48.7950202Z  func-dce-zjg8n  Function SyncOrder received OrderCreated 908a9884-2f81-4de0-85d9-64b7fb227c5d correlation proof-200647
+2026-12-08T13:06:48.8851501Z  func-dce-zjg8n  Function SyncOrder pushed 908a9884-2f81-4de0-85d9-64b7fb227c5d to shopify external id 1002, status Synced, correlation proof-200647
 
 ## requests and dependencies in the last 30 minutes (role, name, count)
-dependency  ca-api  SQL: commerce  88
-request  ca-api  GET /orders  79
-request  ca-api  GET /events  5
-dependency  func-dce-m5q8o  SQL: tcp:sql-dce-m5q8o.database.windows.net,1433 | commerce  4
-request  ca-api  POST /orders  3
-dependency  func-dce-m5q8o  ServiceBusSender.Send  3
-dependency  func-dce-m5q8o  Message  3
-dependency  func-dce-m5q8o  Invoke  2
-dependency  func-dce-m5q8o  POST /bigcommerce/stores/demo/v2/orders  1
-request  ca-api  GET /events/sales  1
-dependency  func-dce-m5q8o  POST /shopify/admin/api/2024-01/orders.json  1
+dependency  ca-api  SQL: commerce  42
+request  ca-api  GET /orders  27
+request  ca-api  GET /events  6
+dependency  func-dce-zjg8n  ServiceBusSender.Send  5
+dependency  func-dce-zjg8n  Message  5
+request  ca-api  POST /orders  5
+request  ca-api  GET /events/sales  4
+request  func-dce-zjg8n  SyncOrder  1
 
 ## Function executions (Service Bus trigger)
+2026-12-08T13:06:48.8851501Z  func-dce-zjg8n  Function SyncOrder pushed 908a9884-2f81-4de0-85d9-64b7fb227c5d to shopify external id 1002, status Synced, correlation proof-200647
+2026-12-08T13:06:48.7950202Z  func-dce-zjg8n  Function SyncOrder received OrderCreated 908a9884-2f81-4de0-85d9-64b7fb227c5d correlation proof-200647
+2026-12-08T13:06:45.2093424Z  func-dce-zjg8n  Function SyncOrder pushed 8ed75f31-a030-476c-8648-0f456faccbec to bigcommerce external id 1001, status Synced, correlation cloud-200631
+2026-12-08T13:06:43.4844852Z  func-dce-zjg8n  Function SyncOrder received OrderCreated 8ed75f31-a030-476c-8648-0f456faccbec correlation cloud-200631
+2026-12-08T12:57:44.8509915Z  func-dce-zjg8n  Function SyncOrder pushed 99e2360d-98d3-4bee-b437-057a114ce7d5 to shopify external id 1003, status Synced, correlation proof-195737
+2026-12-08T12:57:43.5552159Z  func-dce-zjg8n  Function SyncOrder received OrderCreated 99e2360d-98d3-4bee-b437-057a114ce7d5 correlation proof-195737
+2026-12-08T12:53:47.0444696Z  func-dce-zjg8n  Function SyncOrder pushed 7a4b0ab9-e80c-4552-a5da-0a7f921a62b9 to shopify external id 1002, status Synced, correlation proof-195345
+2026-12-08T12:53:46.9707302Z  func-dce-zjg8n  Function SyncOrder received OrderCreated 7a4b0ab9-e80c-4552-a5da-0a7f921a62b9 correlation proof-195345

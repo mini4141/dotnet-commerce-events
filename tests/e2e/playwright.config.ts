@@ -2,7 +2,8 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: ".",
-  timeout: 60_000,
+  timeout: 90_000,
+  expect: { timeout: 30_000 },
   reporter: [["list"], ["junit", { outputFile: process.env.JUNIT_OUT ?? "results/junit.xml" }]],
   use: {
     baseURL: process.env.WEB_URL ?? "http://localhost:8080",

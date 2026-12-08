@@ -1,15 +1,15 @@
-# Cloud smoke test, correlation id cloud-175403
+# Cloud smoke test, correlation id cloud-200631
 1. GET /healthz
 {"status":"ok"}
 2. GET /events (seeded)
 [{"id":1,"name":"Harbour Lights Festival","startsAt":"2027-03-12T19:00:00","capacity":5000},{"id":2,"name":"Night Market Live","startsAt":"2027-04-02T18:00:00","capacity":1200},{"id":3,"name":"Indie Film Weekend","startsAt":"2027-05-21T10:00:00","capacity":400}]
 3. POST /orders (command, publishes to Service Bus)
-{"id":"7111913a-871d-48ad-81fe-67024397af49","status":"New","correlationId":"cloud-175403","total":240}
+{"id":"8ed75f31-a030-476c-8648-0f456faccbec","status":"New","correlationId":"cloud-200631","total":240}
 4. poll GET /orders until the Function marks it Synced
-   Synced after ~14s
-[{"id":"7111913a-871d-48ad-81fe-67024397af49","eventId":1,"total":240.00,"status":"Synced","channel":"bigcommerce","correlationId":"cloud-175403","createdAt":"2026-12-08T10:54:05.5220406","items":["2 x TICKET-VIP"]}
+   Synced after ~12s
+[{"id":"8ed75f31-a030-476c-8648-0f456faccbec","eventId":1,"total":240.00,"status":"Synced","channel":"bigcommerce","correlationId":"cloud-200631","createdAt":"2026-12-08T13:06:33.8075307","items":["2 x TICKET-VIP"]}
 5. storefront stub received the call with the same correlation id
-[{"adapter":"bigcommerce","externalId":1004,"correlationId":"cloud-175403","receivedAt":"2026-12-08T10:54:18.8183633Z","body":{"status_id":11,"total_inc_tax":"240.00","staff_notes":"correlation_id=cloud-175403","products":[{"sku":"TICKET-VIP","quantity":2}
+[{"adapter":"bigcommerce","externalId":1001,"correlationId":"cloud-200631","receivedAt":"2026-12-08T13:06:45.1165971Z","body":{"status_id":11,"total_inc_tax":"240.00","staff_notes":"correlation_id=cloud-200631","products":[{"sku":"TICKET-VIP","quantity":2}
 6. GET /events/sales (stored procedure on Azure SQL)
-[{"eventId":1,"eventName":"Harbour Lights Festival","capacity":5000,"orders":4,"syncedOrders":4,"ticketsSold":8,"revenue":822.00},{"eventId":2,"eventName":"Night Market Live","capacity":1200,"orders":0,"syncedOrders":0,"ticketsSold":0,"revenue":0.00},{"eventId":3,"eventName":"Indie Film Weekend","capacity":400,"orders":0,"syncedOrders":0,"ticketsSold":0,"revenue":0.00}]
+[{"eventId":1,"eventName":"Harbour Lights Festival","capacity":5000,"orders":4,"syncedOrders":4,"ticketsSold":8,"revenue":684.00},{"eventId":2,"eventName":"Night Market Live","capacity":1200,"orders":0,"syncedOrders":0,"ticketsSold":0,"revenue":0.00},{"eventId":3,"eventName":"Indie Film Weekend","capacity":400,"orders":0,"syncedOrders":0,"ticketsSold":0,"revenue":0.00}]
 RESULT: synced=yes

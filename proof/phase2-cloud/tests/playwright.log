@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 admin.spec.ts:3:5 › create an order in the admin and see it turn Synced (13.1s)
+
+  1 passed (15.3s)

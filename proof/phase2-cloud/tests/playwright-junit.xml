@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="15.284001">
+<testsuite name="admin.spec.ts" timestamp="2026-12-08T13:09:39.809Z" hostname="" tests="1" failures="0" skipped="0" time="13.119" errors="0">
+<testcase name="create an order in the admin and see it turn Synced" classname="admin.spec.ts" time="13.119">
+</testcase>
+</testsuite>
+</testsuites>

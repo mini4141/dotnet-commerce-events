@@ -1,4 +1,4 @@
-verify-destroyed 2026-12-08T11:42:29Z (subscription id redacted)
+verify-destroyed 2026-12-08T13:35:50Z (subscription id redacted)
 ok    resource group rg-dotnet-commerce-events exists: false
 ok    SQL servers: none
 ok    Service Bus namespaces: none
