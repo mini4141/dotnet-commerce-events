@@ -2,10 +2,8 @@
 # Redact subscription and tenant ids, keys, connection strings, SAS tokens and the deployer's public IP from the files given.
 set -euo pipefail
 MYIP="$(curl -fsS https://api.ipify.org 2>/dev/null | tr -d '[:space:]' || true)"
-SUB="$(az account show --query id -o tsv 2>/dev/null | tr -d "
-" || true)"
-TEN="$(az account show --query tenantId -o tsv 2>/dev/null | tr -d "
-" || true)"
+SUB="$(az account show --query id -o tsv 2>/dev/null | tr -d '[:space:]' || true)"
+TEN="$(az account show --query tenantId -o tsv 2>/dev/null | tr -d '[:space:]' || true)"
 for f in "$@"; do
   [ -f "$f" ] || continue
   [ -n "$SUB" ] && sed -i "s/$SUB/<SUBSCRIPTION_ID>/gI" "$f"
