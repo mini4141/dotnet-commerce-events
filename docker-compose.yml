@@ -1,0 +1,73 @@
+name: dce
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    ports: ["14330:1433"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  servicebus:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:2.0.1
+    depends_on:
+      sqlserver: { condition: service_healthy }
+    environment:
+      ACCEPT_EULA: "Y"
+      SQL_SERVER: sqlserver
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    volumes:
+      - ./servicebus/config.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    ports: ["5672:5672", "5300:5300"]
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+
+  storefront-stub:
+    build: { context: ., dockerfile: docker/Dockerfile.stub }
+    ports: ["8082:8080"]
+
+  api:
+    build: { context: ., dockerfile: docker/Dockerfile.api }
+    depends_on:
+      sqlserver: { condition: service_healthy }
+      servicebus: { condition: service_started }
+    environment:
+      SQL_CONNECTION: Server=sqlserver;Database=commerce;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True
+      SERVICEBUS_CONNECTION: ${SERVICEBUS_CONNECTION_LOCAL}
+      DB_CREATE: "true"
+    ports: ["8081:8080"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /healthz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
+
+  functions:
+    build: { context: ., dockerfile: docker/Dockerfile.functions }
+    depends_on:
+      api: { condition: service_healthy }
+      azurite: { condition: service_started }
+      storefront-stub: { condition: service_started }
+    environment:
+      AzureWebJobsStorage: ${AZURITE_CONNECTION}
+      FUNCTIONS_WORKER_RUNTIME: dotnet-isolated
+      SQL_CONNECTION: Server=sqlserver;Database=commerce;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True
+      ServiceBus: ${SERVICEBUS_CONNECTION_LOCAL}
+      STOREFRONT_BASE_URL: http://storefront-stub:8080
+
+  web:
+    build: { context: web }
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      API_URL: http://api:8080
+      API_HOST: api
+    ports: ["8080:80"]

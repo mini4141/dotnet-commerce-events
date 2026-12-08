@@ -1,0 +1,225 @@
+# Calls recorded by the Shopify-like and BigCommerce-like stubs (GET http://localhost:8082/calls)
+[
+  {
+    "adapter": "shopify",
+    "externalId": 1009,
+    "correlationId": "proof-164925",
+    "receivedAt": "2026-12-08T09:49:25.6601505Z",
+    "body": {
+      "order": {
+        "name": "#da4ab759",
+        "total_price": "102.00",
+        "line_items": [
+          {
+            "sku": "TICKET-GA",
+            "quantity": 2
+          },
+          {
+            "sku": "MUG",
+            "quantity": 1
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "proof-164925"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "adapter": "shopify",
+    "externalId": 1008,
+    "correlationId": "proof-164839",
+    "receivedAt": "2026-12-08T09:48:39.5219638Z",
+    "body": {
+      "order": {
+        "name": "#3b803174",
+        "total_price": "102.00",
+        "line_items": [
+          {
+            "sku": "TICKET-GA",
+            "quantity": 2
+          },
+          {
+            "sku": "MUG",
+            "quantity": 1
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "proof-164839"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "adapter": "shopify",
+    "externalId": 1007,
+    "correlationId": "proof-164751",
+    "receivedAt": "2026-12-08T09:47:51.449982Z",
+    "body": {
+      "order": {
+        "name": "#86718291",
+        "total_price": "102.00",
+        "line_items": [
+          {
+            "sku": "TICKET-GA",
+            "quantity": 2
+          },
+          {
+            "sku": "MUG",
+            "quantity": 1
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "proof-164751"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "adapter": "shopify",
+    "externalId": 1006,
+    "correlationId": "proof-164703",
+    "receivedAt": "2026-12-08T09:47:03.1744153Z",
+    "body": {
+      "order": {
+        "name": "#c62cb158",
+        "total_price": "102.00",
+        "line_items": [
+          {
+            "sku": "TICKET-GA",
+            "quantity": 2
+          },
+          {
+            "sku": "MUG",
+            "quantity": 1
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "proof-164703"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "adapter": "shopify",
+    "externalId": 1005,
+    "correlationId": "proof-164607",
+    "receivedAt": "2026-12-08T09:46:07.236176Z",
+    "body": {
+      "order": {
+        "name": "#ae52b77a",
+        "total_price": "102.00",
+        "line_items": [
+          {
+            "sku": "TICKET-GA",
+            "quantity": 2
+          },
+          {
+            "sku": "MUG",
+            "quantity": 1
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "proof-164607"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "adapter": "bigcommerce",
+    "externalId": 1004,
+    "correlationId": "3ebc774b8e084b7bbd298b7f55e3ed6e",
+    "receivedAt": "2026-12-08T09:46:03.736219Z",
+    "body": {
+      "status_id": 11,
+      "total_inc_tax": "360.00",
+      "staff_notes": "correlation_id=3ebc774b8e084b7bbd298b7f55e3ed6e",
+      "products": [
+        {
+          "sku": "TICKET-VIP",
+          "quantity": 3
+        }
+      ]
+    }
+  },
+  {
+    "adapter": "shopify",
+    "externalId": 1003,
+    "correlationId": "it-bfb2cc695fa8",
+    "receivedAt": "2026-12-08T09:45:45.8324502Z",
+    "body": {
+      "order": {
+        "name": "#3e24f2e8",
+        "total_price": "90.00",
+        "line_items": [
+          {
+            "sku": "TICKET-GA",
+            "quantity": 2
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "it-bfb2cc695fa8"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "adapter": "bigcommerce",
+    "externalId": 1002,
+    "correlationId": "it-bc-b2d8bf3678",
+    "receivedAt": "2026-12-08T09:45:44.6678705Z",
+    "body": {
+      "status_id": 11,
+      "total_inc_tax": "25.00",
+      "staff_notes": "correlation_id=it-bc-b2d8bf3678",
+      "products": [
+        {
+          "sku": "SHIRT-M",
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  {
+    "adapter": "shopify",
+    "externalId": 1001,
+    "correlationId": "it-q-0964d71c4a",
+    "receivedAt": "2026-12-08T09:45:44.4109551Z",
+    "body": {
+      "order": {
+        "name": "#80132519",
+        "total_price": "24.00",
+        "line_items": [
+          {
+            "sku": "MUG",
+            "quantity": 2
+          }
+        ],
+        "note_attributes": [
+          {
+            "name": "correlation_id",
+            "value": "it-q-0964d71c4a"
+          }
+        ]
+      }
+    }
+  }
+]

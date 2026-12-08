@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  CommerceEvents.Integration.Tests -> /src/tests/Integration.Tests/bin/Release/net8.0/CommerceEvents.Integration.Tests.dll
+Test run for /src/tests/Integration.Tests/bin/Release/net8.0/CommerceEvents.Integration.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: /src/proof/phase1-local/tests/xunit-integration.trx
+Results File: /src/proof/phase1-local/tests/xunit-integration.trx
+
+Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 1 s - CommerceEvents.Integration.Tests.dll (net8.0)

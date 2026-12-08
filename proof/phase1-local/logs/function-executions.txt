@@ -1,0 +1,8 @@
+      Function SyncOrder pushed 86718291-251c-47d5-995d-85994d999c83 to shopify external id 1007, status Synced, correlation proof-164751
+      Executed 'Functions.SyncOrder' (Succeeded, Id=0e9cb7e2-a3d6-4729-b70c-5cb1524d0336, Duration=79ms)
+      Function SyncOrder received OrderCreated 3b803174-ce27-4aaa-a1c7-1fb989f1f01d correlation proof-164839
+      Function SyncOrder pushed 3b803174-ce27-4aaa-a1c7-1fb989f1f01d to shopify external id 1008, status Synced, correlation proof-164839
+      Executed 'Functions.SyncOrder' (Succeeded, Id=91b89fcc-1fcc-4dd8-9a1d-30a2db5fe17f, Duration=31ms)
+      Function SyncOrder received OrderCreated da4ab759-cab5-40c6-a636-3d9362083734 correlation proof-164925
+      Function SyncOrder pushed da4ab759-cab5-40c6-a636-3d9362083734 to shopify external id 1009, status Synced, correlation proof-164925
+      Executed 'Functions.SyncOrder' (Succeeded, Id=a7e529cc-320c-4304-90e7-6fd4ee2f4af5, Duration=33ms)

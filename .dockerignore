@@ -1,0 +1,9 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+.git
+.local
+proof
+infra
+tests/e2e

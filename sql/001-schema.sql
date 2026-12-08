@@ -1,0 +1,26 @@
+IF OBJECT_ID('dbo.events') IS NULL
+CREATE TABLE dbo.events (
+  id INT IDENTITY(1,1) PRIMARY KEY,
+  name NVARCHAR(200) NOT NULL,
+  starts_at DATETIME2 NOT NULL,
+  capacity INT NOT NULL
+);
+GO
+IF OBJECT_ID('dbo.orders') IS NULL
+CREATE TABLE dbo.orders (
+  id UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+  event_id INT NOT NULL REFERENCES dbo.events(id),
+  total DECIMAL(10,2) NOT NULL,
+  status NVARCHAR(20) NOT NULL,
+  channel NVARCHAR(20) NOT NULL,
+  correlation_id NVARCHAR(64) NOT NULL,
+  created_at DATETIME2 NOT NULL
+);
+GO
+IF OBJECT_ID('dbo.order_items') IS NULL
+CREATE TABLE dbo.order_items (
+  id INT IDENTITY(1,1) PRIMARY KEY,
+  order_id UNIQUEIDENTIFIER NOT NULL REFERENCES dbo.orders(id),
+  sku NVARCHAR(50) NOT NULL,
+  qty INT NOT NULL
+);

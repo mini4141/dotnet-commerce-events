@@ -1,0 +1,9 @@
+# Log lines carrying correlation id proof-164925, in order of the flow
+## api (command handler, publish to topic orders)
+09:49:25.625 CommerceEvents.Api.Commands.CreateOrderHandler: Command CreateOrder stored order da4ab759-cab5-40c6-a636-3d9362083734 total 102  [CorrelationId=proof-164925]
+09:49:25.634 CommerceEvents.Api.Messaging.ServiceBusPublisher: Published OrderCreated da4ab759-cab5-40c6-a636-3d9362083734 to topic orders  [CorrelationId=proof-164925]
+## functions (Service Bus trigger, adapter call, status Synced)
+Function SyncOrder received OrderCreated da4ab759-cab5-40c6-a636-3d9362083734 correlation proof-164925
+Function SyncOrder pushed da4ab759-cab5-40c6-a636-3d9362083734 to shopify external id 1009, status Synced, correlation proof-164925
+## storefront-stub (adapter received the order)
+09:49:25.660 CommerceEvents.StorefrontStub: stub shopify received order 1009 correlation proof-164925

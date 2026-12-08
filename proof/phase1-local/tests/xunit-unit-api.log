@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  CommerceEvents.Data -> /src/src/Data/bin/Release/net8.0/CommerceEvents.Data.dll
+  CommerceEvents.Adapters -> /src/src/Adapters/bin/Release/net8.0/CommerceEvents.Adapters.dll
+  CommerceEvents.Api -> /src/src/Api/bin/Release/net8.0/CommerceEvents.Api.dll
+  CommerceEvents.Api.Tests -> /src/tests/Api.Tests/bin/Release/net8.0/CommerceEvents.Api.Tests.dll
+Test run for /src/tests/Api.Tests/bin/Release/net8.0/CommerceEvents.Api.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: /src/proof/phase1-local/tests/xunit-unit-api.trx
+Results File: /src/proof/phase1-local/tests/xunit-unit-api.trx
+
+Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 133 ms - CommerceEvents.Api.Tests.dll (net8.0)

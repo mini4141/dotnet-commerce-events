@@ -1,0 +1,17 @@
+bin/
+obj/
+node_modules/
+dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.local/
+.env
+*.pem
+*.key
+*.pfx
+TestResults/
+results/
+test-results/
+artifacts/
